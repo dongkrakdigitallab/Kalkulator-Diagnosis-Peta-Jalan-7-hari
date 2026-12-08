@@ -524,11 +524,10 @@
       <div class="next-step-card">
         <h4>Butuh Panduan & Template Siap Pakai Biar Nggak Jalan Sendirian?</h4>
         <p id="ctaDescription">
-          Kalau peta 7 hari ini terasa pas, lanjutkan dengan panduan praktis, contoh hook, dan template kerja dari @dongkrakdigital agar langkahmu lebih terarah.
+          Kalau peta 7 hari ini terasa pas, lanjutkan ke halaman checkout produk pilihan dari @dongkrakdigital agar langkahmu lebih terarah.
         </p>
-        <!-- GANTI LINK DI BAWAH INI DENGAN LINK LYNK.ID / KATALOG PRODUKMU -->
-        <a href="https://lynk.id/dongkrakdigital" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
-          Lihat Panduan & Alat Bantu Lengkap →
+        <a href="http://lynk.id/dongkrakdigital/qx3j8vp1rpxq/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          Lanjut ke Checkout Produk →
         </a>
       </div>
     </section>
@@ -730,7 +729,6 @@
     }
 
     function buildPlan(ans) {
-      // Tentukan mode kecepatan
       let modeLabel = "MODE GERAK BERTAHAP";
       let paceText = "30–45 menit per hari";
       if (ans.energy === "low" || ans.time === "short") {
@@ -741,7 +739,6 @@
         paceText = "60–90 menit per hari";
       }
 
-      // Tentukan jalur utama berdasarkan bahan baku
       let trackTitle = "";
       let mainFocus = "";
       let day3Task = "";
@@ -768,7 +765,6 @@
         day5Task = "Siapkan 1 rangkuman langkah praktis sebagai pegangan lanjutan bagi orang yang merasa terbantu.";
       }
 
-      // Penyesuaian catatan keuangan & hambatan
       let financeNote =
         ans.finance === "tight"
           ? "Karena kondisi keuangan sedang ketat, aturan utamanya: <strong>nol modal iklan & nol beli alat mahal</strong>. Maksimalkan HP dan pengalaman yang sudah ada."
