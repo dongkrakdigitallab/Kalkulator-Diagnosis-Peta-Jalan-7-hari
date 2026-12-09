@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Aset Hidup — Rakit Produk Bernilai dari Pengalaman Nyata | @dongkrakdigital</title>
+  <title>Cek Arah Gerak 7 Hari — @dongkrakdigital</title>
   <style>
     :root {
-      --bg-canvas: #F4F1E8;
-      --surface: #FFFFFF;
-      --surface-warm: #FAF7F0;
-      --forest-deep: #153628;
-      --forest-mid: #23533F;
-      --sage-soft: #E5EFE9;
-      --sage-border: #C9DDD1;
-      --gold-rich: #B8840C;
-      --gold-bright: #D49B1A;
-      --gold-tint: #FDF7E7;
-      --gold-border: #EAD08B;
-      --ink-main: #18211C;
-      --ink-sub: #54635A;
-      --line-subtle: #DCE4DE;
-      --shadow-card: 0 14px 34px rgba(21, 54, 40, 0.08);
+      --bg-cream: #F7F4EC;
+      --card-white: #FFFFFF;
+      --primary-green: #1B4332;
+      --secondary-green: #2D6A4F;
+      --soft-sage: #E6EFE9;
+      --accent-gold: #C69214;
+      --accent-gold-bg: #FBF5E6;
+      --text-dark: #1F2922;
+      --text-muted: #5A6860;
+      --border-soft: #DCE4DE;
+      --shadow-soft: 0 12px 30px rgba(27, 67, 50, 0.08);
     }
 
     * {
@@ -31,270 +27,81 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #EAE4D3 0%, var(--bg-canvas) 55%, #ECE8DC 100%);
-      color: var(--ink-main);
-      line-height: 1.62;
+      background: linear-gradient(180deg, #EFECE2 0%, var(--bg-cream) 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    .wrap {
+    .container {
       width: 100%;
-      max-width: 820px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 20px 16px 44px;
+      padding: 20px 16px 40px;
       flex: 1;
     }
 
-    .masthead {
-      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest-mid) 100%);
+    /* Header */
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
       color: #FFFFFF;
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 28px 22px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 18px;
-      border: 1px solid rgba(253, 230, 138, 0.22);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .edition-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(212, 155, 26, 0.2);
-      border: 1px solid rgba(253, 230, 138, 0.45);
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #FDE68A;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .masthead h1 {
+    .hero-card h1 {
       font-size: 24px;
-      line-height: 1.25;
-      font-weight: 800;
+      line-height: 1.28;
       margin-bottom: 10px;
+      font-weight: 800;
     }
 
-    .masthead p {
-      font-size: 14.3px;
-      color: #E5F0EA;
-      max-width: 680px;
-      margin-bottom: 16px;
+    .hero-card p {
+      font-size: 14.5px;
+      color: #E7F2EC;
+      margin-bottom: 18px;
     }
 
-    .value-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      font-size: 12px;
-    }
-
-    .value-chip {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 8px 10px;
-      color: #F6FBF8;
-    }
-
-    .value-chip strong {
-      display: block;
-      color: #FDE68A;
       font-size: 12.5px;
     }
 
-    .workspace-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: var(--surface);
-      padding: 8px;
-      border-radius: 16px;
-      border: 1px solid var(--line-subtle);
-      box-shadow: var(--shadow-card);
-      margin-bottom: 18px;
+    .hero-points span {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: 8px;
     }
 
-    .nav-tab {
-      background: transparent;
-      border: none;
-      border-radius: 11px;
-      padding: 11px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-sub);
-      cursor: pointer;
-      transition: all 0.18s ease;
-      text-align: center;
-    }
-
-    .nav-tab.active {
-      background: var(--forest-deep);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(21, 54, 40, 0.2);
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line-subtle);
+    /* Main Card */
+    .card {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
       border-radius: 20px;
       padding: 24px 20px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-soft);
       margin-bottom: 18px;
-    }
-
-    .panel-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--forest-deep);
-      margin-bottom: 5px;
-    }
-
-    .panel-desc {
-      font-size: 13.5px;
-      color: var(--ink-sub);
-      margin-bottom: 18px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .full-span {
-      grid-column: 1 / -1;
-    }
-
-    label.lbl {
-      display: block;
-      font-size: 12.8px;
-      font-weight: 800;
-      color: var(--forest-deep);
-      margin-bottom: 6px;
-    }
-
-    .inp, .sel, .ta {
-      width: 100%;
-      padding: 12px 13px;
-      border-radius: 12px;
-      border: 1.5px solid var(--line-subtle);
-      font-size: 14px;
-      font-family: inherit;
-      color: var(--ink-main);
-      background: var(--surface-warm);
-    }
-
-    .inp:focus, .sel:focus, .ta:focus {
-      outline: none;
-      border-color: var(--forest-mid);
-      background: #FFFFFF;
-    }
-
-    .ta {
-      min-height: 88px;
-      resize: vertical;
-    }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
-    }
-
-    .preset-pill {
-      background: var(--sage-soft);
-      color: var(--forest-deep);
-      border: 1px solid var(--sage-border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .preset-pill:hover {
-      background: #D6E7DC;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 18px 0;
-    }
-
-    .metric-box {
-      background: var(--gold-tint);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 13px 12px;
-    }
-
-    .metric-box .m-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #8A6106;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .metric-box .m-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--forest-deep);
-    }
-
-    .angle-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .angle-card {
-      background: var(--surface-warm);
-      border: 1.5px solid var(--line-subtle);
-      border-radius: 16px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .angle-card.picked {
-      border-color: var(--forest-deep);
-      background: var(--sage-soft);
-    }
-
-    .angle-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--gold-rich);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .angle-card h4 {
-      font-size: 14.5px;
-      color: var(--forest-deep);
-      line-height: 1.35;
-      margin: 4px 0;
-    }
-
-    .angle-card p {
-      font-size: 12.6px;
-      color: var(--ink-sub);
     }
 
     .btn {
@@ -303,158 +110,291 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 18px;
       border-radius: 12px;
       border: none;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
       text-decoration: none;
-      transition: transform 0.14s ease, background 0.18s ease;
     }
 
     .btn:active {
       transform: scale(0.99);
     }
 
-    .btn-forest {
-      background: var(--forest-deep);
+    .btn-primary {
+      background: var(--primary-green);
       color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.22);
     }
 
-    .btn-forest:hover {
-      background: var(--forest-mid);
+    .btn-primary:hover {
+      background: var(--secondary-green);
     }
 
     .btn-gold {
-      background: var(--gold-bright);
+      background: var(--accent-gold);
       color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(198, 146, 20, 0.25);
     }
 
     .btn-gold:hover {
-      background: var(--gold-rich);
+      background: #B3820F;
     }
 
-    .btn-soft {
-      background: var(--sage-soft);
-      color: var(--forest-deep);
-      border: 1px solid var(--sage-border);
+    .btn-outline {
+      background: var(--soft-sage);
+      color: var(--primary-green);
+      border: 1px solid #C8D9CE;
     }
 
-    .btn-soft:hover {
-      background: #D7E7DD;
+    .btn-outline:hover {
+      background: #D9E8DE;
     }
 
-    .btn-sm {
-      width: auto;
-      padding: 7px 12px;
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Progress */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--secondary-green);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--soft-sage);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--secondary-green), var(--accent-gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-green);
+      margin-bottom: 6px;
+    }
+
+    .step-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Options */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: #FCFDFC;
+    }
+
+    .option-item:hover {
+      border-color: var(--secondary-green);
+      background: var(--soft-sage);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary-green);
+      background: var(--soft-sage);
+      box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.12);
+    }
+
+    .option-head {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+
+    .option-desc {
+      font-size: 12.8px;
+      color: var(--text-muted);
+    }
+
+    /* Result Section */
+    .status-pill {
+      display: inline-block;
+      background: var(--accent-gold-bg);
+      color: #8A6208;
+      border: 1px solid #ECD596;
       font-size: 12px;
-      border-radius: 9px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
-    .two-col {
+    .result-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary-green);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .result-summary {
+      font-size: 14.2px;
+      color: var(--text-dark);
+      background: var(--soft-sage);
+      padding: 14px 15px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border-left: 4px solid var(--secondary-green);
+    }
+
+    .focus-box {
+      background: var(--accent-gold-bg);
+      border: 1px solid #EAD59C;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .focus-box h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #8A6208;
+      margin-bottom: 4px;
+    }
+
+    .focus-box p {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .plan-header h3 {
+      font-size: 16.5px;
+      color: var(--primary-green);
+      font-weight: 800;
+    }
+
+    .check-counter {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--soft-sage);
+      color: var(--primary-green);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .day-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .day-item.done {
+      background: #F4F9F6;
+      border-color: #B9D4C3;
+    }
+
+    .day-item.done .day-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .day-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary-green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .day-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--secondary-green);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .day-text {
+      font-size: 13.8px;
+      color: var(--text-dark);
+    }
+
+    .next-step-card {
+      background: linear-gradient(135deg, #1B4332 0%, #265842 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-top: 18px;
+    }
+
+    .next-step-card h4 {
+      font-size: 16.5px;
+      margin-bottom: 6px;
+      color: #FDE68A;
+    }
+
+    .next-step-card p {
+      font-size: 13.8px;
+      color: #E7F2EC;
+      margin-bottom: 14px;
+    }
+
+    .action-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 12px;
-    }
-
-    .prompt-item {
-      background: var(--surface-warm);
-      border: 1px solid var(--line-subtle);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .prompt-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .prompt-head strong {
-      font-size: 13.5px;
-      color: var(--forest-deep);
-    }
-
-    .prompt-code {
-      background: #FFFFFF;
-      border: 1px dashed var(--sage-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.6px;
-      color: var(--ink-main);
-      white-space: pre-line;
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .product-slot {
-      background: var(--surface-warm);
-      border: 1.5px solid var(--line-subtle);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .slot-code {
-      display: inline-block;
-      background: var(--gold-tint);
-      border: 1px solid var(--gold-border);
-      color: #8A6106;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .product-slot h4 {
-      font-size: 15px;
-      color: var(--forest-deep);
-      margin-bottom: 4px;
-    }
-
-    .product-slot p {
-      font-size: 12.8px;
-      color: var(--ink-sub);
-    }
-
-    .manual-box {
-      background: var(--sage-soft);
-      border: 1px solid var(--sage-border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-top: 16px;
-    }
-
-    .manual-box h4 {
-      font-size: 15px;
-      color: var(--forest-deep);
-      margin-bottom: 8px;
-    }
-
-    .manual-box ol {
-      padding-left: 18px;
-      font-size: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .hidden {
-      display: none;
     }
 
     .toast {
@@ -462,16 +402,16 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--forest-deep);
+      background: var(--primary-green);
       color: #FFFFFF;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.25s ease;
       z-index: 999;
     }
 
@@ -479,223 +419,482 @@
       opacity: 1;
     }
 
+    .hidden {
+      display: none;
+    }
+
     footer {
       text-align: center;
-      padding: 18px 16px 28px;
+      padding: 18px 16px 26px;
       font-size: 13px;
-      color: var(--ink-sub);
-      border-top: 1px solid var(--line-subtle);
-      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.55);
     }
 
     footer strong {
-      color: var(--forest-deep);
+      color: var(--primary-green);
     }
 
-    @media (max-width: 680px) {
-      .value-strip,
-      .workspace-nav,
-      .form-grid,
-      .metrics-grid,
-      .angle-cards,
-      .catalog-grid,
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-      .masthead h1 {
+    @media (max-width: 480px) {
+      .hero-card h1 {
         font-size: 21px;
+      }
+      .action-grid,
+      .btn-row {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="wrap">
-    <header class="masthead">
-      <div class="edition-tag">WORKBENCH ASET HIDUP • EKSKLUSIF & PRAKTIS</div>
-      <h1>Ubah Pengalaman Nyata Jadi Produk Digital Bernilai Jual</h1>
+  <main class="container">
+    <!-- HEADER -->
+    <section class="hero-card">
+      <div class="hero-badge">ALAT BANTU PRAKTIS • TANPA TEORI RUMIT</div>
+      <h1>Cek Arah Gerak 7 Hari: Mulai Penghasilan Tambahan Sesuai Kondisimu</h1>
       <p>
-        Dirancang untuk siapa saja yang punya pengalaman nyata di lapangan—mulai dari pengemudi ojol, pekerja harian, pengurus keluarga, hingga pemula—agar bisa merakit aset digital yang relevan dan layak dijual.
+        Bukan kurang niat—sering kali kamu cuma bingung mulai dari mana di tengah tenaga yang terbatas dan pikiran soal cicilan. Jawab 5 pertanyaan singkat ini untuk dapat peta langkah kecil 7 hari pertama.
       </p>
-      <div class="value-strip">
-        <div class="value-chip">
-          <strong>01. Ekstraksi Nyata</strong>
-          Gali masalah harian yang benar-benar kamu pahami.
-        </div>
-        <div class="value-chip">
-          <strong>02. Cetak Biru & Skrip</strong>
-          Susun draf produk, harga awal, dan kalimat jualan.
-        </div>
-        <div class="value-chip">
-          <strong>03. E-Book Relate</strong>
-          Akses 4 e-book utama sesuai jalur kebutuhanmu.
-        </div>
+      <div class="hero-points">
+        <span>⏱️ Selesai 2 menit</span>
+        <span>🧭 1 fokus utama</span>
+        <span>✅ Checklist harian tersimpan otomatis</span>
       </div>
-    </header>
+    </section>
 
-    <nav class="workspace-nav" aria-label="Menu Studio">
-      <button id="tab-1" class="nav-tab active" onclick="switchTab(1)">1. Ekstrak Aset Hidup</button>
-      <button id="tab-2" class="nav-tab" onclick="switchTab(2)">2. Cetak Biru & Prompt</button>
-      <button id="tab-3" class="nav-tab" onclick="switchTab(3)">3. 4 E-Book Relate</button>
-    </nav>
-
-    <section id="panel-1" class="panel">
-      <h2 class="panel-title">Meja 1: Ekstraksi Pengalaman Menjadi 3 Sudut Produk</h2>
-      <p class="panel-desc">
-        Klik salah satu contoh cepat di bawah atau tulis langsung pengalamanmu sendiri, lalu klik <strong>Rakit 3 Sudut Produk</strong>.
+    <!-- INTRO CARD -->
+    <section id="introCard" class="card">
+      <h2 class="step-title">Kenapa Banyak Orang Stuck Sebelum Mulai?</h2>
+      <p class="step-sub">
+        Karena mencoba meniru cara orang yang waktunya longgar, padahal kamu punya rutinitas kerja, keluarga, dan beban pikiran sendiri. Mari sesuaikan langkahnya dengan porsimu hari ini.
       </p>
-
-      <div class="preset-row">
-        <button type="button" class="preset-pill" onclick="applyPreset('perahu')">🧭 Pengalaman & Masa Depan</button>
-        <button type="button" class="preset-pill" onclick="applyPreset('hp')">📱 Kerja & Cuan Pakai HP</button>
-        <button type="button" class="preset-pill" onclick="applyPreset('masalah')">🔍 Gali Masalah & Pola Nyata</button>
-      </div>
-
-      <div class="form-grid">
-        <div class="full-span">
-          <label class="lbl" for="expStory">Pengalaman Nyata / Situasi yang Sering Kamu Hadapi</label>
-          <textarea id="expStory" class="ta" placeholder="Contoh: Pengalaman mengatur ritme narik/kerja harian, menjaga pengeluaran tidak bocor, dan menyusun catatan langkah demi langkah..."></textarea>
-        </div>
-
-        <div>
-          <label class="lbl" for="targetGroup">Pembeli yang Paling Cocok Membeli</label>
-          <input id="targetGroup" type="text" class="inp" placeholder="Contoh: Pekerja lapangan, pengguna HP harian, pemula" />
-        </div>
-
-        <div>
-          <label class="lbl" for="workMinutes">Waktu Luang Rakit per Hari (Menit)</label>
-          <select id="workMinutes" class="sel">
-            <option value="20">20 menit / hari (sangat ringan)</option>
-            <option value="35" selected>35 menit / hari (bertahap konsisten)</option>
-            <option value="60">60 menit / hari (lebih terstruktur)</option>
-            <option value="90">90 menit / hari (kebut draf)</option>
-          </select>
-        </div>
-      </div>
-
-      <button class="btn btn-forest" onclick="generateAngles()">
-        Rakit 3 Sudut Produk Bernilai Jual →
+      <button class="btn btn-primary" onclick="startDiagnosis()">
+        Mulai Cek Kondisi & Susun Rencana 7 Hari →
       </button>
-
-      <div id="valuationWrap" class="metrics-grid hidden">
-        <div class="metric-box">
-          <span class="m-label">Estimasi Waktu Draf</span>
-          <span id="estDaysVal" class="m-val">-</span>
-        </div>
-        <div class="metric-box">
-          <span class="m-label">Rekomendasi Harga Awal</span>
-          <span id="estPriceVal" class="m-val">-</span>
-        </div>
-        <div class="metric-box">
-          <span class="m-label">Keunggulan Utama</span>
-          <span id="estEdgeVal" class="m-val">-</span>
-        </div>
-      </div>
-
-      <div id="anglesContainer" class="angle-cards"></div>
     </section>
 
-    <section id="panel-2" class="panel hidden">
-      <h2 class="panel-title">Meja 2: Cetak Biru Produk Siap Jual & Prompt AI</h2>
-      <p class="panel-desc">
-        Edit langsung bagian draf di bawah ini sesuai gaya bahasamu, lalu salin draf lengkap atau salin prompt khusus untuk mengembangkannya.
-      </p>
-
-      <div class="form-grid">
-        <div class="full-span">
-          <label class="lbl" for="bpTitle">Judul Produk Digital</label>
-          <input id="bpTitle" type="text" class="inp" />
+    <!-- QUIZ CARD -->
+    <section id="quizCard" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="stepCounter">Langkah 1 dari 5</span>
+          <span id="stepPercent">20%</span>
         </div>
-
-        <div>
-          <label class="lbl" for="bpBuyer">Target Pembeli Utama</label>
-          <input id="bpBuyer" type="text" class="inp" />
-        </div>
-
-        <div>
-          <label class="lbl" for="bpPrice">Target Harga Jual</label>
-          <input id="bpPrice" type="text" class="inp" />
-        </div>
-
-        <div class="full-span">
-          <label class="lbl" for="bpOutline">Struktur Isi Produk (Bagian Praktis)</label>
-          <textarea id="bpOutline" class="ta"></textarea>
-        </div>
-
-        <div class="full-span">
-          <label class="lbl" for="bpOffer">Kalimat Penawaran Jujur (Siap Pakai di Bio / Caption / WA)</label>
-          <textarea id="bpOffer" class="ta"></textarea>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
         </div>
       </div>
 
-      <div class="two-col">
-        <button class="btn btn-forest" onclick="copyBlueprint()">📋 Salin Cetak Biru Lengkap</button>
-        <button class="btn btn-soft" onclick="switchTab(3)">Lanjut ke 4 E-Book Relate →</button>
+      <h2 id="questionTitle" class="step-title"></h2>
+      <p id="questionSub" class="step-sub"></p>
+
+      <div id="optionsContainer" class="option-list"></div>
+
+      <div class="btn-row">
+        <button id="prevBtn" class="btn btn-outline" onclick="prevStep()">← Kembali</button>
+        <button id="nextBtn" class="btn btn-primary" onclick="nextStep()">Lanjut →</button>
       </div>
-
-      <hr style="border:none; border-top:1px solid var(--line-subtle); margin:22px 0;" />
-
-      <h3 class="panel-title" style="font-size:16px;">Prompt Khusus Pengasah Produk</h3>
-      <p class="panel-desc">
-        Otomatis tersambung dengan judul dan isi produkmu. Tempelkan ke AI untuk mempercepat penulisan dan penyempurnaan.
-      </p>
-      <div id="promptsList"></div>
     </section>
 
-    <section id="panel-3" class="panel hidden">
-      <h2 class="panel-title">Meja 3: 4 E-Book Paling Relate untuk Dipelajari & Dikaitkan</h2>
-      <p class="panel-desc">
-        Keempat e-book ini paling dekat dengan perjalanan merakit aset dari pengalaman, eksekusi lewat HP, menggali masalah, dan membaca peluang.
-      </p>
+    <!-- RESULT CARD -->
+    <section id="resultCard" class="card hidden">
+      <div id="statusPill" class="status-pill">MODE GERAK</div>
+      <h2 id="resultTitle" class="result-title"></h2>
+      <div id="resultSummary" class="result-summary"></div>
 
-      <div class="catalog-grid">
-        <div class="product-slot">
-          <div>
-            <span class="slot-code">01 • PENGALAMAN & MASA DEPAN</span>
-            <h4>Merakit Perahu Sendiri</h4>
-            <p>Langkah bertahap menyiapkan masa depan dari pengalaman hidup dan kerja nyata tanpa bergantung pada satu kondisi saja.</p>
-          </div>
-          <a href="http://lynk.id/dongkrakdigital/qx3j8vp1rpxq" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
-            Buka Merakit Perahu Sendiri →
-          </a>
-        </div>
-
-        <div class="product-slot">
-          <div>
-            <span class="slot-code">02 • EKSEKUSI PRAKTIS DI HP</span>
-            <h4>Makin Cuan Modal HP Kentang</h4>
-            <p>Mulai bergerak dan merakit aset secara praktis memakai perangkat HP yang ada tanpa menunggu alat mahal.</p>
-          </div>
-          <a href="http://lynk.id/dongkrakdigital/og244dro5w3v" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
-            Buka Makin Cuan Modal HP Kentang →
-          </a>
-        </div>
-
-        <div class="product-slot">
-          <div>
-            <span class="slot-code">03 • RISET & KEPEKAAN PELUANG</span>
-            <h4>Makin Kepo Makin Cuan</h4>
-            <p>Melatih kebiasaan mengamati pola, pertanyaan, dan kebutuhan sekitar menjadi bahan baku konten maupun produk.</p>
-          </div>
-          <a href="http://lynk.id/dongkrakdigital/kk1p7xe80m8v" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
-            Buka Makin Kepo Makin Cuan →
-          </a>
-        </div>
-
-        <div class="product-slot">
-          <div>
-            <span class="slot-code">04 • AKAR MASALAH NYATA</span>
-            <h4>Cintai Masalahmu, Bukan Solusinya</h4>
-            <p>Memahami masalah yang benar-benar dialami orang agar produk yang dirakit tepat sasaran dan tidak sekadar ikut-ikutan.</p>
-          </div>
-          <a href="http://lynk.id/dongkrakdigital/wglmj18jlnvz" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
-            Buka Cintai Masalahmu, Bukan Solusinya →
-          </a>
-        </div>
+      <div class="focus-box">
+        <h3>1 Fokus Utama Minggu Ini</h3>
+        <p id="mainFocusText"></p>
       </div>
 
-      <div class="manual-box">
-        <h4>📘 Panduan Penggunaan Singkat</h4>
-        <ol>
-          <li><strong>Buka di browser HP atau laptop:</strong> File ini berjalan langsung tanpa perlu instalasi aplikasi tambahan.</li>
-          <li><strong>Rakit dari cerita nyata:</strong> Di <em>Meja 1</em>, tulis pengalaman atau masalah harianmu, pilih 1 dari 3 sudut produk, lalu olah di
+      <div class="plan-header">
+        <h3>Peta Langkah 7 Hari Pertamamu</h3>
+        <span id="checkCounter" class="check-counter">0/7 Selesai</span>
+      </div>
+
+      <div id="dayList" class="day-list"></div>
+
+      <div class="action-grid">
+        <button class="btn btn-outline" onclick="copyPlan()">📋 Salin Ringkasan</button>
+        <button class="btn btn-outline" onclick="resetDiagnosis()">🔄 Ulangi Cek Kondisi</button>
+      </div>
+
+      <div class="next-step-card">
+        <h4>Butuh Panduan & Template Siap Pakai Biar Nggak Jalan Sendirian?</h4>
+        <p id="ctaDescription">
+          Kalau peta 7 hari ini terasa pas, lanjutkan ke halaman checkout produk pilihan dari @dongkrakdigital agar langkahmu lebih terarah.
+        </p>
+        <a href="http://lynk.id/dongkrakdigital/g9qr789y35q9" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          Lanjut ke Checkout Produk →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hak cipta &copy; 2026 <strong>@dongkrakdigital</strong> • Merakit langkah kecil yang realistis setiap hari.</p>
+  </footer>
+
+  <div id="toast" class="toast">Tersalin ke clipboard!</div>
+
+  <script>
+    const questions = [
+      {
+        key: "energy",
+        title: "1. Bagaimana kondisi energi & pikiranmu setelah aktivitas utama?",
+        sub: "Jujur saja dengan kondisi harianmu agar targetnya tidak bikin tumbang.",
+        options: [
+          {
+            value: "low",
+            head: "Kepala penuh & badan sering lelah",
+            desc: "Pulang kerja atau beres urusan rumah rasanya tinggal sisa tenaga."
+          },
+          {
+            value: "mid",
+            head: "Tenaga cukup, tapi pikiran sering kepenuhan",
+            desc: "Masih bisa mikir dan gerak, walau sering kepikiran cicilan atau kebutuhan."
+          },
+          {
+            value: "high",
+            head: "Cukup stabil & siap bangun rutinitas baru",
+            desc: "Sudah siap menyisihkan fokus rutin asal arahnya jelas."
+          }
+        ]
+      },
+      {
+        key: "time",
+        title: "2. Berapa sisa waktu real yang benar-benar bisa kamu pakai per hari?",
+        sub: "Bukan waktu ideal di kepala, tapi waktu yang nyata bisa dijaga.",
+        options: [
+          {
+            value: "short",
+            head: "20–30 menit saja per hari",
+            desc: "Sela istirahat siang, nunggu anak tidur, atau sebelum tidur malam."
+          },
+          {
+            value: "medium",
+            head: "45–60 menit per hari",
+            desc: "Satu jam tenang di malam hari atau pagi sebelum mulai aktivitas."
+          },
+          {
+            value: "long",
+            head: "1–2 jam per hari (atau ekstra di akhir pekan)",
+            desc: "Punya ruang cukup untuk merapikan materi dan praktik langsung."
+          }
+        ]
+      },
+      {
+        key: "finance",
+        title: "3. Apa tekanan keuangan yang paling terasa saat ini?",
+        sub: "Ini menentukan seberapa cepat dan aman langkah awalmu harus disusun.",
+        options: [
+          {
+            value: "tight",
+            head: "Gaji habis sebelum akhir bulan / cicilan terasa berat",
+            desc: "Butuh tambahan pemasukan tanpa risiko keluar modal besar."
+          },
+          {
+            value: "buffer",
+            head: "Kebutuhan pokok aman, tapi napas keuangan tipis",
+            desc: "Ingin punya pegangan tambahan supaya nggak terus-terusan waswas."
+          },
+          {
+            value: "build",
+            head: "Ingin mulai bangun aset pemasukan kedua secara bertahap",
+            desc: "Fokus merakit penghasilan jangka menengah yang makin bertumbuh."
+          }
+        ]
+      },
+      {
+        key: "strength",
+        title: "4. Bahan baku pengalaman mana yang paling dekat denganmu?",
+        sub: "Kamu tidak mulai dari nol—pengalaman hidup dan kerja bisa jadi aset.",
+        options: [
+          {
+            value: "admin",
+            head: "Kerja kantoran, pencatatan, administrasi, atau hitung-hitungan",
+            desc: "Terbiasa merapikan data, laporan, jadwal, atau alur kerja."
+          },
+          {
+            value: "life",
+            head: "Mengurus rumah tangga, keluarga, atau problem keseharian",
+            desc: "Paham cara bertahan, mengatur prioritas, dan solusi praktis sehari-hari."
+          },
+          {
+            value: "content",
+            head: "Menulis, bercerita, bikin konten HP, atau bantu orang lain",
+            desc: "Nyaman berbagi sudut pandang, merangkum info, atau mengedit ringan."
+          }
+        ]
+      },
+      {
+        key: "blocker",
+        title: "5. Apa yang paling sering bikin kamu berhenti di tengah jalan?",
+        sub: "Kita kunci solusinya langsung di rencana 7 harimu.",
+        options: [
+          {
+            value: "confused",
+            head: "Kebanyakan ide & bingung mulai dari langkah pertama",
+            desc: "Banyak lihat peluang, tapi akhirnya nggak ada satu pun yang jalan."
+          },
+          {
+            value: "fear",
+            head: "Takut gagal, merasa nggak jago, atau alat terbatas",
+            desc: "Merasa cuma punya HP seadanya dan belum punya nama."
+          },
+          {
+            value: "inconsistent",
+            head: "Sudah coba sedikit-sedikit tapi belum konsisten",
+            desc: "Semangat di awal, lalu tenggelam lagi oleh rutinitas harian."
+          }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let answers = {};
+    let checkedDays = [];
+    const STORAGE_KEY = "dongkrakdigital_arah_gerak_v1";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function startDiagnosis() {
+      document.getElementById("introCard").classList.add("hidden");
+      document.getElementById("resultCard").classList.add("hidden");
+      document.getElementById("quizCard").classList.remove("hidden");
+      currentStep = 0;
+      renderStep();
+    }
+
+    function renderStep() {
+      const q = questions[currentStep];
+      const pct = Math.round(((currentStep + 1) / questions.length) * 100);
+
+      document.getElementById("stepCounter").textContent = `Langkah ${currentStep + 1} dari ${questions.length}`;
+      document.getElementById("stepPercent").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("questionTitle").textContent = q.title;
+      document.getElementById("questionSub").textContent = q.sub;
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const div = document.createElement("div");
+        div.className = "option-item" + (answers[q.key] === opt.value ? " selected" : "");
+        div.innerHTML = `
+          <div class="option-head">${opt.head}</div>
+          <div class="option-desc">${opt.desc}</div>
+        `;
+        div.onclick = () => {
+          answers[q.key] = opt.value;
+          renderStep();
+        };
+        container.appendChild(div);
+      });
+
+      document.getElementById("prevBtn").style.visibility = currentStep === 0 ? "hidden" : "visible";
+      document.getElementById("nextBtn").textContent =
+        currentStep === questions.length - 1 ? "Lihat Peta Jalan Saya ✓" : "Lanjut →";
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+      }
+    }
+
+    function nextStep() {
+      const q = questions[currentStep];
+      if (!answers[q.key]) {
+        showToast("Pilih salah satu kondisi dulu ya.");
+        return;
+      }
+      if (currentStep < questions.length - 1) {
+        currentStep++;
+        renderStep();
+      } else {
+        checkedDays = [false, false, false, false, false, false, false];
+        saveState();
+        renderResult();
+      }
+    }
+
+    function buildPlan(ans) {
+      let modeLabel = "MODE GERAK BERTAHAP";
+      let paceText = "30–45 menit per hari";
+      if (ans.energy === "low" || ans.time === "short") {
+        modeLabel = "MODE HEMAT ENERGI (AMAN & RINGAN)";
+        paceText = "15–25 menit per hari";
+      } else if (ans.energy === "high" && ans.time === "long") {
+        modeLabel = "MODE MERAKIT AKTIF";
+        paceText = "60–90 menit per hari";
+      }
+
+      let trackTitle = "";
+      let mainFocus = "";
+      let day3Task = "";
+      let day4Task = "";
+      let day5Task = "";
+
+      if (ans.strength === "admin") {
+        trackTitle = "Mengemas Kerapihan Kerja & Catatan Jadi Alat Bantu Digital";
+        mainFocus = `Susun 1 template pencatatan atau panduan kerja sederhana (${paceText}) tanpa keluar modal tambahan.`;
+        day3Task = "Pilih 1 masalah pencatatan/kerja yang paling sering bikin orang pusing (misal: atur gaji, cicilan, atau jadwal harian).";
+        day4Task = "Buat kerangka 1 halaman atau tabel sederhana di HP/laptop yang langsung bisa dipakai orang lain.";
+        day5Task = "Tulis 3 poin manfaat nyata: masalah apa yang beres kalau orang memakai catatan/template ini.";
+      } else if (ans.strength === "life") {
+        trackTitle = "Mengubah Pengalaman Hidup & Solusi Harian Jadi Panduan Praktis";
+        mainFocus = `Rangkum 1 solusi nyata dari keseharianmu (${paceText}) menjadi panduan ringkas yang dicari orang senasib.`;
+        day3Task = "Tulis 5 masalah nyata yang pernah kamu lewati (atur belanja, bertahan saat gaji mepet, atau bagi waktu keluarga).";
+        day4Task = "Pilih 1 masalah paling mendesak lalu tulis langkah keluarnya dalam 5–7 poin bahasa sehari-hari.";
+        day5Task = "Rapikan tulisanmu jadi catatan singkat yang enak dibaca di layar HP (tanpa bahasa kaku).";
+      } else {
+        trackTitle = "Merakit Konten Empatik & Produk Digital Pembuka Modal HP";
+        mainFocus = `Bangun 1 alur konten jujur yang mengarah ke 1 solusi digital kecil (${paceText}).`;
+        day3Task = "Tulis 3 keresahan terbesar audiens yang mirip dengan posisimu sekarang (lelah kerja, cicilan, atau bingung mulai).";
+        day4Task = "Buat 1 konten singkat (teks/slide/video) yang membahas 1 keresahan itu dengan solusi kecil yang realistis.";
+        day5Task = "Siapkan 1 rangkuman langkah praktis sebagai pegangan lanjutan bagi orang yang merasa terbantu.";
+      }
+
+      let financeNote =
+        ans.finance === "tight"
+          ? "Karena kondisi keuangan sedang ketat, aturan utamanya: <strong>nol modal iklan & nol beli alat mahal</strong>. Maksimalkan HP dan pengalaman yang sudah ada."
+          : ans.finance === "buffer"
+          ? "Fokus minggu ini adalah membangun <strong>1 pintu pemasukan tambahan</strong> yang tidak mengganggu pekerjaan utama."
+          : "Gunakan minggu ini untuk mengunci <strong>fondasi aset pertama</strong> agar langkahmu ke depan lebih terukur.";
+
+      let blockerNote =
+        ans.blocker === "confused"
+          ? "Tutup dulu tab/ide lain selama 7 hari ke depan—cukup jalankan 1 jalur di bawah ini sampai selesai."
+          : ans.blocker === "fear"
+          ? "Kamu tidak perlu menunggu sempurna atau jago teknis. Fokus pada 1 langkah kecil yang selesai hari ini."
+          : "Kunci konsistensimu lewat jam tetap yang singkat setiap hari, bukan menunggu waktu luang yang panjang.";
+
+      const days = [
+        `<strong>Hari 1 — Rapikan Niat & Batas Waktu:</strong> Tentukan jam tetap selama ${paceText} dan tulis 1 alasan utama kenapa kamu ingin keluar dari kondisi sekarang.`,
+        `<strong>Hari 2 — Audit Bahan Baku Diri:</strong> Catat 3 hal yang paling sering ditanyakan teman/keluarga kepadamu atau masalah yang pernah berhasil kamu bereskan.`,
+        `<strong>Hari 3 — Kunci 1 Masalah Spesifik:</strong> ${day3Task}`,
+        `<strong>Hari 4 — Rakit Versi Sederhana (Draft Pertama):</strong> ${day4Task}`,
+        `<strong>Hari 5 — Uji Kejelasan & Bahasa:</strong> ${day5Task}`,
+        `<strong>Hari 6 — Bagikan Sudut Pandang Nyata:</strong> Unggah 1 cerita/edukasi singkat tentang proses atau solusi kecil yang sedang kamu susun tanpa memaksa orang beli.`,
+        `<strong>Hari 7 — Evaluasi & Pasang Arah Minggu Kedua:</strong> Cek bagian mana yang paling terasa ringan dijalankan dan siapkan 1 link/katalog rapi untuk langkah berikutnya.`
+      ];
+
+      return {
+        modeLabel,
+        trackTitle,
+        summaryHTML: `${financeNote} ${blockerNote}`,
+        mainFocus,
+        days
+      };
+    }
+
+    function renderResult() {
+      const plan = buildPlan(answers);
+
+      document.getElementById("introCard").classList.add("hidden");
+      document.getElementById("quizCard").classList.add("hidden");
+      document.getElementById("resultCard").classList.remove("hidden");
+
+      document.getElementById("statusPill").textContent = plan.modeLabel;
+      document.getElementById("resultTitle").textContent = plan.trackTitle;
+      document.getElementById("resultSummary").innerHTML = plan.summaryHTML;
+      document.getElementById("mainFocusText").textContent = plan.mainFocus;
+
+      const dayList = document.getElementById("dayList");
+      dayList.innerHTML = "";
+
+      plan.days.forEach((text, idx) => {
+        const isDone = Boolean(checkedDays[idx]);
+        const item = document.createElement("label");
+        item.className = "day-item" + (isDone ? " done" : "");
+        item.innerHTML = `
+          <input type="checkbox" class="day-checkbox" ${isDone ? "checked" : ""} />
+          <div>
+            <span class="day-label">LANGKAH ${idx + 1}</span>
+            <div class="day-text">${text}</div>
+          </div>
+        `;
+        const checkbox = item.querySelector("input");
+        checkbox.addEventListener("change", () => {
+          checkedDays[idx] = checkbox.checked;
+          item.classList.toggle("done", checkbox.checked);
+          updateCheckCounter();
+          saveState();
+        });
+        dayList.appendChild(item);
+      });
+
+      updateCheckCounter();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateCheckCounter() {
+      const doneCount = checkedDays.filter(Boolean).length;
+      document.getElementById("checkCounter").textContent = `${doneCount}/7 Selesai`;
+    }
+
+    function copyPlan() {
+      const plan = buildPlan(answers);
+      const plainDays = plan.days
+        .map((d, i) => `${checkedDays[i] ? "[x]" : "[ ]"} ${d.replace(/<[^>]*>/g, "")}`)
+        .join("\n");
+
+      const textToCopy =
+        `CEK ARAH GERAK 7 HARI (@dongkrakdigital)\n` +
+        `Status: ${plan.modeLabel}\n` +
+        `Jalur Utama: ${plan.trackTitle}\n` +
+        `Fokus Minggu Ini: ${plan.mainFocus}\n\n` +
+        `PETA AKSI 7 HARI:\n${plainDays}`;
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast("Ringkasan rencana berhasil disalin!");
+      }).catch(() => {
+        showToast("Gagal menyalin otomatis, coba salin manual.");
+      });
+    }
+
+    function resetDiagnosis() {
+      localStorage.removeItem(STORAGE_KEY);
+      answers = {};
+      checkedDays = [];
+      startDiagnosis();
+    }
+
+    function saveState() {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ answers, checkedDays })
+      );
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.answers && Object.keys(parsed.answers).length === questions.length) {
+          answers = parsed.answers;
+          checkedDays = Array.isArray(parsed.checkedDays)
+            ? parsed.checkedDays
+            : [false, false, false, false, false, false, false];
+          renderResult();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
